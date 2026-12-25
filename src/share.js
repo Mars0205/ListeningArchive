@@ -13,7 +13,11 @@ async function loadCover(src) {
   if (!src) return null
   try {
     const url = new URL(src, document.baseURI)
-    if (url.origin !== location.origin) return null
+    if (
+      url.origin !== location.origin &&
+      !/^data:image\/(webp|jpeg|png);base64,/.test(src)
+    )
+      return null
     const img = new Image()
     img.crossOrigin = 'anonymous'
     img.src = url.href
@@ -355,9 +359,13 @@ export function share(albums, index, year) {
         navigator.share && navigator.canShare?.({ files: [file] })
       )
       copy.disabled = save.disabled = send.disabled = false
-      status.textContent = (annual ? imgs : [imgs[index]]).includes(null)
-        ? 'Missing artwork replaced by rank.'
-        : ''
+      status.textContent = (annual ? albums : [albums[index]]).some(
+        (a) => a.store,
+      )
+        ? '商店宣传图不用于导出，已用排名代替。可在 Edit 中使用自有封面。'
+        : (annual ? imgs : [imgs[index]]).includes(null)
+          ? 'Missing artwork replaced by rank.'
+          : ''
     } catch {
       if (request === id)
         status.textContent = 'Could not render. Check the cover files.'

@@ -290,7 +290,7 @@ export async function buildCatalog(refresh = false) {
   for (const album of albums) {
     const { rank, title, artist, review, picks, theme, override } = album
     const item = {
-      ...(await resolve(album, refresh)),
+      ...(album.storeCover ? {} : await resolve(album, refresh)),
       ...override,
       rank,
       title,

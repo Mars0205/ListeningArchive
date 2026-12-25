@@ -1,8 +1,11 @@
+import { badge } from './search.js'
 import '@fontsource-variable/inter-tight'
 import '@fontsource/anton/latin-400.css'
 import './style.css'
-import albums from './edition.json'
-import { year } from '../content/albums.json'
+import { edit, load, resolve } from './editor.js'
+let config = load(),
+  year = config.year,
+  albums = config.albums.map(resolve)
 import { dial, reduced } from './dial.js'
 import { share } from './share.js'
 const $ = (s) => document.querySelector(s),
@@ -35,52 +38,77 @@ function link(text, url) {
   el.rel = 'noopener noreferrer'
   return el
 }
-$('.year').textContent = year
 const dialog = $('#overview')
-$('.bar strong').textContent = `${year} — My Year in Albums`
 $('#index').onclick = () => dialog.showModal()
 $('.bar button').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
-for (const [i, a] of albums.entries()) {
-  const btn = node('button'),
-    line = node('div')
-  line.append(
-    node('b', pad(a.rank)),
-    node('strong', a.title),
-    node('span', a.artist),
-  )
-  btn.append(cover(a), line)
-  btn.onclick = () => {
-    dialog.close()
-    focusAlbum(i)
-    window.scrollTo(0, 0)
-  }
-  $('.grid').append(btn)
-  if (a.license?.startsWith('https://creativecommons.org/')) {
-    const credit = node('span')
-    credit.append(
-      link(
-        `${a.artist} — ${a.title}${a.illustration ? ` · Illustration: ${a.illustration}` : ''}`,
-        a.url,
-      ),
-      ' · ',
-      link(
-        'CC ' + a.license.split('/').slice(4, 6).join(' ').toUpperCase(),
-        a.license,
-      ),
+function renderIndex() {
+  $('.year').textContent = year
+  $('.bar strong').textContent = `${year} — My Year in Albums`
+  $('.grid').replaceChildren()
+  $('#credits').replaceChildren()
+  for (const [i, a] of albums.entries()) {
+    const btn = node('button'),
+      line = node('div')
+    line.append(
+      node('b', pad(a.rank)),
+      node('strong', a.title),
+      node('span', a.artist),
     )
-    $('#credits').append(credit)
+    btn.append(cover(a), line)
+    btn.onclick = () => {
+      dialog.close()
+      focusAlbum(i)
+      window.scrollTo(0, 0)
+    }
+    $('.grid').append(btn)
+    if (a.store) {
+      const store = badge(a.url)
+      store.onclick = (e) => e.stopPropagation()
+      btn.append(store)
+    }
+    if (a.license?.startsWith('https://creativecommons.org/')) {
+      const credit = node('span')
+      credit.append(
+        link(
+          `${a.artist} — ${a.title}${a.illustration ? ` · Illustration: ${a.illustration}` : ''}`,
+          a.url,
+        ),
+        ' · ',
+        link(
+          'CC ' + a.license.split('/').slice(4, 6).join(' ').toUpperCase(),
+          a.license,
+        ),
+      )
+      $('#credits').append(credit)
+    }
   }
+  if ($('#credits').children.length)
+    $('#credits').prepend(
+      'Artwork © respective artists · ' +
+        [...new Set(albums.filter((a) => a.license).map((a) => a.source))].join(
+          ' / ',
+        ),
+    )
 }
-if ($('#credits').children.length)
-  $('#credits').prepend(
-    'Artwork © respective artists · ' +
-      [...new Set(albums.filter((a) => a.license).map((a) => a.source))].join(
-        ' / ',
-      ),
-  )
+renderIndex()
+$('#edit').onclick = () =>
+  edit(config, current, (updated, selected) => {
+    config = updated
+    year = updated.year
+    albums = config.albums.map(resolve)
+    renderIndex()
+    document.querySelectorAll('.thumb').forEach((button, i) => {
+      const item = cover(albums[i])
+      button.replaceChildren(item)
+      button.setAttribute('aria-label', item.alt)
+    })
+    if (selected === current) show(current, 1)
+    else focusAlbum(selected)
+    window.scrollTo(0, 0)
+  })
 // Measure the actual figures: rank 10 must fit as well as 01 on narrow screens.
 function fitRank() {
   const box = $('.rank'),
@@ -141,7 +169,8 @@ function show(i, dir) {
     for (const t of a.picks) picks.append(node('span', t))
     info.append(picks)
   }
-  if (a.url) {
+  if (a.store) info.append(badge(a.url))
+  else if (a.url) {
     const source = link('↗', a.url)
     source.setAttribute('aria-label', '查看发行信息')
     source.title = a.source || 'Album details'

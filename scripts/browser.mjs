@@ -103,6 +103,100 @@ try {
   await page.locator('.grid button').nth(5).click()
   await rank(6)
   await page.screenshot({ path: '.cache/long.jpg', fullPage: true })
+  // Edit two ranks, then exercise all dependent surfaces and a storage round trip.
+  await page.setViewportSize({ width: 1280, height: 760 })
+  await page.click('#edit')
+  await page.locator('.edit-list button').first().click()
+  await snap('editor')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.fill('[name=year]', '2026')
+  await page.selectOption('[name=rank]', '2')
+  await page.fill('[name=review]', '个人短评')
+  await page.click('#save')
+  await rank(3)
+  assert.equal(await page.textContent('h1'), 'Fishes')
+  await page.reload()
+  await page.click('#edit')
+  await page.locator('.edit-list button').nth(2).click()
+  assert.equal(await page.inputValue('[name=review]'), '个人短评')
+  const fixtureAlbum = {
+    collectionName: '测试专辑',
+    artistName: 'Demo',
+    collectionId: 23,
+    collectionViewUrl: 'https://music.apple.com/us/album/test/23',
+    trackCount: 1,
+    artworkUrl100:
+      'https://is1-ssl.mzstatic.com/image/thumb/test/100x100bb.jpg',
+  }
+  await page.route('https://itunes.apple.com/**', (r) =>
+    r.fulfill({
+      json: {
+        results: r.request().url().includes('/search?')
+          ? [fixtureAlbum]
+          : [
+              {
+                wrapperType: 'track',
+                collectionId: 23,
+                trackTimeMillis: 120000,
+              },
+            ],
+      },
+    }),
+  )
+  await page.route('https://*.mzstatic.com/**', (r) =>
+    r.fulfill({
+      path: 'public/artwork/BSOG0026.jpg',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  )
+  await page.route('https://toolbox.marketingtools.apple.com/**', (r) =>
+    r.abort(),
+  )
+  await page.fill('#query', '测试专辑')
+  await page.press('#query', 'Enter')
+  await page.click('#choices button')
+  await page.waitForSelector('#chosen-store img', { state: 'attached' })
+  assert.match(await page.textContent('#chosen-meta'), /2 分钟/)
+  assert.equal(await page.textContent('#chosen-artist'), 'Demo')
+  await page.click('#save')
+  await page.waitForSelector('.sleeve img[src^="https://is1-ssl.mzstatic.com"]')
+  await page.click('#edit')
+  await page.setInputFiles('#photo', 'public/artwork/BSOG0026.jpg')
+  await page.waitForSelector('#selected-art img[src^="data:"]')
+  await page.click('#save')
+  await page.waitForSelector('.sleeve img[src^="data:"]')
+  await page.click('#share')
+  await page.waitForSelector('.poster-download:enabled')
+  assert.equal(await page.textContent('.poster-panel small'), '')
+  await page.keyboard.press('Escape')
+  await page.click('#edit')
+  await page.locator('#editor summary').last().click()
+  const backup = page.waitForEvent('download')
+  await page.click('#export')
+  await (await backup).saveAs('.cache/backup.json')
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.click('#reset')
+  await page.click('#save')
+  assert.equal(await page.textContent('.year'), '2025')
+  await page.click('#edit')
+  await page.setInputFiles('#import', {
+    name: 'invalid.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{}'),
+  })
+  await page.waitForSelector('#editor [role=status]:text("十张")')
+  await page.setInputFiles('#import', '.cache/backup.json')
+  await page.waitForSelector('#editor [role=status]:text("已导入")')
+  await page.click('#save')
+  assert.equal(await page.textContent('.year'), '2026')
+  await page.click('#index')
+  assert.match(
+    await page.locator('.grid button').nth(2).textContent(),
+    /测试专辑/,
+  )
+  await page.keyboard.press('Escape')
+  await page.evaluate(() => localStorage.clear())
+  await page.setViewportSize({ width: 360, height: 560 })
   await page.route('**/assets/*.js', async (route) => {
     const response = await route.fetch()
     const fixture = (await response.text())
