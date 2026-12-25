@@ -1,4 +1,5 @@
 import { palette } from './palette.js'
+import { catalogDetails, searchCatalog } from './catalogs.js'
 
 // Keep catalog requests explicit. Do not retain previews or make audio requests.
 let last = 0
@@ -52,26 +53,43 @@ const text = (s) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\p{P}\s]+/gu, '')
-export async function search(term) {
-  const country = /\p{Script=Han}/u.test(term)
-    ? 'TW'
-    : /\p{Script=Hiragana}|\p{Script=Katakana}/u.test(term)
-      ? 'JP'
-      : 'US'
+export async function search(term, source = 'apple', region = 'auto') {
+  if (source !== 'apple') return searchCatalog(term, source)
+  const country =
+    region !== 'auto'
+      ? region
+      : /\p{Script=Hiragana}|\p{Script=Katakana}/u.test(term)
+        ? 'JP'
+        : /\p{Script=Han}/u.test(term)
+          ? 'TW'
+          : /\p{Script=Hangul}/u.test(term)
+            ? 'KR'
+            : 'US'
   const query = (country) =>
-    request('search', { term, entity: 'album', country, limit: 18 })
-  let rows = await query(country)
-  if (!rows.length && country !== 'US') rows = await query('US')
-  return rows
-    .filter(
-      (r) =>
-        r.collectionName &&
-        r.artistName &&
-        r.collectionId &&
-        r.collectionViewUrl?.startsWith('https://music.apple.com/'),
-    )
-    .sort((a, b) => score(b) - score(a))
-    .slice(0, 8)
+    request('search', { term, entity: 'album', country, limit: 40 })
+  const rows = await query(country)
+  if (
+    region === 'auto' &&
+    !rows.some((r) => r.collectionName && text(r.collectionName) === text(term))
+  ) {
+    const other = await query(country === 'US' ? 'TW' : 'US').catch(() => [])
+    return ranked([
+      ...new Map([...rows, ...other].map((r) => [r.collectionId, r])).values(),
+    ])
+  }
+  return ranked(rows)
+  function ranked(rows) {
+    return rows
+      .filter(
+        (r) =>
+          r.collectionName &&
+          r.artistName &&
+          r.collectionId &&
+          r.collectionViewUrl?.startsWith('https://music.apple.com/'),
+      )
+      .sort((a, b) => score(b) - score(a))
+      .slice(0, 18)
+  }
   function score(row) {
     return (
       Number(text(row.collectionName) === text(term)) * 4 +
@@ -133,6 +151,22 @@ export async function albumFor(result, previous) {
     releaseDate,
     artworkUrl100,
   } = result
+  const same = previous.title === title && previous.artist === artist
+  const base = {
+    rank: previous.rank,
+    title,
+    artist,
+    review: same ? previous.review : '',
+    picks: same ? previous.picks : [],
+  }
+  if (result.catalog) {
+    const detail = await catalogDetails(result)
+    return {
+      ...base,
+      ...detail,
+      theme: await colors(detail.remoteCover, previous.rank),
+    }
+  }
   const storeCover = storeArt(artworkUrl100)?.replace(
     /100x100bb\./,
     '600x600bb.',
@@ -163,13 +197,8 @@ export async function albumFor(result, previous) {
     tracks.every((t) => t.duration)
       ? Math.round(tracks.reduce((sum, t) => sum + t.duration, 0))
       : undefined
-  const same = previous.title === title && previous.artist === artist
   return {
-    rank: previous.rank,
-    title,
-    artist,
-    review: same ? previous.review : '',
-    picks: same ? previous.picks : [],
+    ...base,
     theme,
     storeCover,
     override: {

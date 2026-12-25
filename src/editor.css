@@ -310,6 +310,34 @@
   gap: 8px;
   align-items: end;
 }
+#editor .source-line {
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.source-line label {
+  margin-right: auto;
+}
+#editor .source-line select {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px;
+  font: 500 13px var(--sans);
+  cursor: pointer;
+}
+#editor .source-line select[hidden] {
+  display: none;
+}
+@media (max-width: 420px) {
+  #editor .source-line label {
+    display: none;
+  }
+  #editor .source-line select {
+    flex: auto;
+  }
+}
 .lookup #find-album {
   padding: 9px 20px;
   background: #181816;

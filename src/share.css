@@ -104,6 +104,26 @@ body:has(.poster-panel[open]) {
   display: grid;
   gap: 8px;
 }
+.poster-panel .cover-rights[hidden] {
+  display: none;
+}
+.poster-panel .cover-rights:not([hidden]) {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  font: 600 14px/1.5 var(--sans);
+  letter-spacing: 0;
+}
+.cover-rights input {
+  accent-color: #171716;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.cover-rights em {
+  font: 400 12px/1.5 var(--sans);
+  color: #494844;
+}
 .poster-options small {
   min-height: 1.4em;
   font:

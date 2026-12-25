@@ -14,7 +14,7 @@ try {
     hasTouch: true,
   })
   page.on('pageerror', (err) => errors.push(err))
-  page.setDefaultTimeout(5000)
+  page.setDefaultTimeout(15000)
   await page.goto(server.resolvedUrls.local[0])
   await page.waitForSelector('h1')
   await page.evaluate(() => document.fonts.ready)
@@ -154,12 +154,54 @@ try {
   )
   await page.fill('#query', '测试专辑')
   await page.press('#query', 'Enter')
+  await page.waitForSelector('#choices button')
+  const switched = page.waitForRequest((r) => r.url().includes('country=JP'))
+  await page.selectOption('#region', 'JP')
+  await switched
+  const id = '90cf3f7e-a93a-45e0-8391-8863635ae0d5'
+  await page.route('https://musicbrainz.org/**', (r) =>
+    r.fulfill({
+      json: {
+        releases: [
+          {
+            id,
+            title: '测试专辑',
+            'artist-credit': [{ name: 'Other artist' }],
+          },
+        ],
+      },
+    }),
+  )
+  await page.route('https://coverartarchive.org/**', (r) => r.abort())
+  await page.selectOption('#catalog', 'mb')
+  await page.waitForSelector('#choices button:has-text("Other artist")')
+  assert.equal(await page.inputValue('#query'), '测试专辑')
+  await page.selectOption('#catalog', 'apple')
   await page.click('#choices button')
   await page.waitForSelector('#chosen-store img', { state: 'attached' })
   assert.match(await page.textContent('#chosen-meta'), /2 分钟/)
   assert.equal(await page.textContent('#chosen-artist'), 'Demo')
   await page.click('#save')
   await page.waitForSelector('.sleeve img[src^="https://is1-ssl.mzstatic.com"]')
+  await page.click('#share')
+  await page.waitForSelector('.poster-download:enabled')
+  const consent = page.locator('.cover-rights input')
+  for (const type of [0, 1]) {
+    if (type) await page.locator('.poster-types button').nth(type).click()
+    await page.waitForSelector('.poster-download:enabled')
+    assert.equal(await consent.isChecked(), false)
+    const without = await page
+      .locator('canvas')
+      .evaluate((c) => c.toDataURL().length)
+    await consent.check()
+    await page.waitForSelector('.poster-download:enabled')
+    assert.equal(await page.textContent('.poster-panel small'), '')
+    const withArt = await page
+      .locator('canvas')
+      .evaluate((c) => c.toDataURL().length)
+    assert.ok(withArt > without + 1000)
+  }
+  await page.keyboard.press('Escape')
   await page.click('#edit')
   await page.setInputFiles('#photo', 'public/artwork/BSOG0026.jpg')
   await page.waitForSelector('#selected-art img[src^="data:"]')

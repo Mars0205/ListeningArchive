@@ -1,4 +1,6 @@
 import './share.css'
+import { storeArt } from './search.js'
+import { remoteArt } from './catalogs.js'
 
 const family = '"Inter Tight Variable", "Microsoft YaHei", sans-serif'
 const rank = (n) => String(n).padStart(2, '0')
@@ -8,20 +10,25 @@ const variants = [
   [1920, 1080],
 ]
 
-// Same-origin files keep export readable. Broken or unauthorized covers use a printed placeholder.
-async function loadCover(src) {
+const isOnline = (src) => Boolean(storeArt(src) || remoteArt(src))
+// Never taint a printable canvas: online artwork must be CORS-readable.
+async function loadCover(src, allowed = false) {
   if (!src) return null
   try {
     const url = new URL(src, document.baseURI)
     if (
       url.origin !== location.origin &&
+      !(allowed && isOnline(src)) &&
       !/^data:image\/(webp|jpeg|png);base64,/.test(src)
     )
       return null
     const img = new Image()
     img.crossOrigin = 'anonymous'
     img.src = url.href
-    await img.decode()
+    await Promise.race([
+      img.decode(),
+      new Promise((_, reject) => setTimeout(reject, 10000)),
+    ])
     return img
   } catch {
     return null
@@ -311,6 +318,7 @@ export function share(albums, index, year) {
       <div class="poster-heading"><h2 id="poster-heading">Share</h2><button class="poster-close" aria-label="Close">×</button></div>
       <div class="poster-types"><button aria-pressed="true">Single album</button><button aria-pressed="false">Annual Top 10</button></div>
       <label>Image size<select>${variants.map(([w, h]) => `<option>${w} × ${h}</option>`).join('')}</select></label>
+      <label class="cover-rights" hidden><input type="checkbox"><span>使用网络封面<br><em>我确认有权将本张海报中的网络封面用于导出。</em></span></label>
       <div class="poster-actions"><button class="poster-download">Save PNG ↓</button><button class="poster-copy">Copy image</button><button class="poster-send">Share ↗</button></div>
       <small role="status"></small>
     </div></div>`
@@ -327,7 +335,9 @@ export function share(albums, index, year) {
     !window.ClipboardItem ||
     ClipboardItem.supports?.('image/png') === false
   send.hidden = true
-  const photos = Promise.all(albums.map((a) => loadCover(a.cover)))
+  const rights = $('.cover-rights'),
+    consent = rights.querySelector('input')
+  const cached = new Map()
   const fonts = Promise.all(
     [450, 520, 600, 800, 850, 900].map((w) =>
       document.fonts.load(`${w} 40px ${family}`),
@@ -338,6 +348,17 @@ export function share(albums, index, year) {
     file
   async function render() {
     const request = ++id
+    const included = albums.map((a, i) => annual || i === index)
+    rights.hidden = !albums.some((a, i) => included[i] && isOnline(a.cover))
+    const photos = Promise.all(
+      albums.map(async (a, i) => {
+        if (!included[i] || (isOnline(a.cover) && !consent.checked)) return null
+        if (cached.has(a.cover)) return cached.get(a.cover)
+        const img = await loadCover(a.cover, consent.checked)
+        if (img) cached.set(a.cover, img)
+        return img
+      }),
+    )
     status.textContent = 'Preparing PNG…'
     copy.disabled = save.disabled = send.disabled = true
     try {
@@ -359,13 +380,20 @@ export function share(albums, index, year) {
         navigator.share && navigator.canShare?.({ files: [file] })
       )
       copy.disabled = save.disabled = send.disabled = false
-      status.textContent = (annual ? albums : [albums[index]]).some(
-        (a) => a.store,
+      const missing = albums.filter(
+        (a, i) =>
+          included[i] && !imgs[i] && (!isOnline(a.cover) || consent.checked),
       )
-        ? '商店宣传图不用于导出，已用排名代替。可在 Edit 中使用自有封面。'
-        : (annual ? imgs : [imgs[index]]).includes(null)
-          ? 'Missing artwork replaced by rank.'
-          : ''
+      status.textContent = [
+        !rights.hidden && !consent.checked
+          ? '未启用网络封面，暂以排名代替。'
+          : '',
+        missing.length
+          ? `Missing artwork · ${missing.map((a) => rank(a.rank)).join('、')} 无法加载，已用排名代替。`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
     } catch {
       if (request === id)
         status.textContent = 'Could not render. Check the cover files.'
@@ -374,6 +402,7 @@ export function share(albums, index, year) {
   types.forEach(
     (button, i) =>
       (button.onclick = () => {
+        if (annual !== Boolean(i)) consent.checked = false
         annual = Boolean(i)
         types.forEach((b) =>
           b.setAttribute('aria-pressed', String(b === button)),
@@ -382,6 +411,7 @@ export function share(albums, index, year) {
       }),
   )
   select.onchange = render
+  consent.onchange = render
   save.onclick = () => {
     const link = document.createElement('a')
     const url = URL.createObjectURL(file)

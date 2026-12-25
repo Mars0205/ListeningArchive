@@ -10,7 +10,9 @@
 
 打开画廊，点右上角 **Edit** → 选择排名 → **只输入专辑名** → 搜索 → 点选对应封面 → 保存并查看。无需输入歌手或图片地址。编辑器从 iTunes Search / Lookup 查询歌手、封面、链接、发行日、风格、曲目和时长，不确定时留空。可调整年份、排名、短评、推荐曲目和主题。排名改变后其余条目自动顺移。
 
-- **保存并查看**：仅保存到当前浏览器，立即更新画廊、Index 和分享海报。搜索词会发往 Apple，商店推荐图需要联网显示。按照 [iTunes Search API](https://performance-partners.apple.com/search-api) 使用条件，商店宣传图配官方跳转标识，不打包或导出到海报。要在海报中显示该封面，点「使用自有封面」选择有权使用的 JPG、PNG 或 WebP。
+- **切换来源**：搜索框上方选择 Apple Music、MusicBrainz（查不同发行版）或 Internet Archive（Netlabels 独立厂牌）。Apple 可手动切换十个地区；自动选区未找到同名结果时会补查另一区。切换来源或地区时沿用已填的专辑名并重新查询。搜索词只发往所选目录，网络封面另由对应图片服务提供。
+- **保存并查看**：仅保存到当前浏览器，立即更新画廊、Index 和分享海报。榜单记录网络封面地址，不会把远程图片打包到配置文件。
+- **网络封面导出**：Share 中选单张或年度海报，确认有权使用后勾选「使用网络封面」。勾选仅用于当前海报，切换类型要重新确认。个人非商业用途不自动取得授权；[iTunes Search API](https://performance-partners.apple.com/search-api) 对宣传素材有用途限制，仅在另有适用授权或合法依据时使用。若服务不可用或禁止跨域，面板会列出未加载的排名；在编辑器中点「使用自有封面」可以替换为有权使用的本地图片。
 - **备份与发布 → 导出榜单**：下载 `albums.json`，其中 `coverData` 包含在网页上传的图片。原有静态封面仍引用项目资源。换设备或清除浏览数据前先备份，换设备后导入并保存。
 - **公开更新**：站主在编辑器点「在 GitHub 上传」，把导出的文件保持原名上传至 SelfBuildTools 的 `listening-archive/content/`，提交到 `main`。Pages 部署成功后刷新，选择「恢复线上版」并保存，取消本机覆盖。此操作不会同步独立源码仓库，参见下方部署说明。不要上传私密内容。
 
@@ -53,7 +55,7 @@ npm run preview
 
 滚轮、方向键、拖动主封面或转盘、点缩略图均可切换；上下滑动阅读长评。Index 打开全部专辑，Esc 关闭弹窗。歌手旁箭头跳转到已知平台或发行来源。系统减少动态效果设置会关闭位移动画。
 
-Share → Single album / Annual Top 10 → 选择 1080 × 1350、1080 × 1920 或 1920 × 1080 → Save PNG。Canvas 独立排版；超长内容会缩字，仍放不下时海报添加省略号，正文完整保留。中日韩文字使用设备字体。HTTPS 或 localhost 上，浏览器支持时显示 Copy image 和原生分享；不支持时使用下载。图片仅从同源加载。
+Share → Single album / Annual Top 10 → 选择 1080 × 1350、1080 × 1920 或 1920 × 1080 → Save PNG。Canvas 独立排版；超长内容会缩字，仍放不下时海报添加省略号，正文完整保留。中日韩文字使用设备字体。HTTPS 或 localhost 上，浏览器支持时显示 Copy image 和原生分享；不支持时使用下载。在线封面使用限定来源的匿名跨域请求。
 
 [深色主题](screenshots/02.jpg) · [松绿主题](screenshots/03.jpg) · [手机](screenshots/mobile.jpg) · [总览](screenshots/index.jpg) · [分享面板](screenshots/share.jpg) · [单张海报](screenshots/poster-0.jpg) · [年度海报](screenshots/poster-1.jpg)
 

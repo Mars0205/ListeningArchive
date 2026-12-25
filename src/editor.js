@@ -3,6 +3,7 @@ import { search, albumFor, badge, storeArt } from './search.js'
 import published from '../content/albums.json'
 import edition from './edition.json'
 import { palette } from './palette.js'
+import { remoteArt } from './catalogs.js'
 
 const key = `listening-archive:${location.pathname}:v1`
 const sort = (config) => ({
@@ -24,6 +25,7 @@ function check(config) {
     const meta = a.override ?? {}
     if (
       a.rank !== i + 1 ||
+      (a.remoteCover && !remoteArt(a.remoteCover)) ||
       (a.storeCover &&
         (!storeArt(a.storeCover) ||
           !meta.url?.startsWith('https://music.apple.com/'))) ||
@@ -102,6 +104,13 @@ export function resolve(a) {
     delete result.license
     delete result.illustration
   }
+  if (remoteArt(a.remoteCover)) {
+    result.cover = a.remoteCover
+    result.source = a.override?.source
+    result.store = false
+    delete result.license
+    delete result.illustration
+  }
   if (a.coverData) {
     result.store = false
     result.cover = a.coverData
@@ -146,7 +155,7 @@ export function edit(config, index, apply) {
   panel.setAttribute('aria-labelledby', 'editor-title')
   panel.innerHTML = `<div class="edit-top"><h2 id="editor-title">编辑榜单</h2><label>年度 <input name="year" inputmode="numeric" maxlength="4"></label><button id="dismiss" aria-label="关闭编辑">×</button></div>
  <div class="edit-body"><div class="edit-list" aria-label="选择专辑"></div><div class="edit-fields">
- <div class="lookup"><label for="query">搜索专辑</label><div><input id="query" type="search" placeholder="只输入专辑名" autocomplete="off" enterkeyhint="search"><button id="find-album">搜索</button></div></div>
+ <div class="lookup"><div class="source-line"><label for="query">搜索专辑</label><select aria-label="搜索来源" id="catalog"><option value="apple">Apple Music</option><option value="mb">MusicBrainz</option><option value="archive">Internet Archive</option></select><select aria-label="商店地区" id="region"><option value="auto">自动选区</option><option value="CN">中国大陆</option><option value="TW">台湾</option><option value="HK">香港</option><option value="JP">日本</option><option value="KR">韩国</option><option value="US">美国</option><option value="GB">英国</option><option value="FR">法国</option><option value="DE">德国</option><option value="CA">加拿大</option></select></div><div><input id="query" type="search" placeholder="只输入专辑名" autocomplete="off" enterkeyhint="search"><button id="find-album">搜索</button></div></div>
  <div id="choices" aria-live="polite"></div>
  <div class="edit-art"><div id="selected-art"></div><div><strong id="chosen-title"></strong><span id="chosen-artist"></span><small id="chosen-meta"></small><div id="chosen-store"></div></div></div>
  <div class="edit-order"><label>排名 <select name="rank" aria-label="调整排名"></select></label><label class="upload">使用自有封面<input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></label></div>
@@ -195,6 +204,13 @@ export function edit(config, index, apply) {
     $('#find-album').disabled = false
   }
   query.oninput = () => clearResults()
+  const catalog = $('#catalog'),
+    region = $('#region')
+  catalog.onchange = region.onchange = () => {
+    region.hidden = catalog.value !== 'apple'
+    clearResults()
+    if (query.value.trim()) $('#find-album').click()
+  }
   query.onkeydown = (e) => {
     if (e.key === 'Enter' && !e.isComposing) {
       e.preventDefault()
@@ -212,23 +228,28 @@ export function edit(config, index, apply) {
     results.textContent = '正在检索专辑…'
     $('#find-album').disabled = true
     try {
-      const matches = await search(term)
+      const matches = await search(term, catalog.value, region.value)
       if (generation !== ticket) return
       results.textContent = matches.length
         ? ''
-        : '没有找到匹配的专辑，请换个名称试试。'
+        : '没有找到匹配的专辑。试试切换来源或地区。'
       for (const match of matches) {
         const row = document.createElement('div'),
           button = document.createElement('button')
         button.innerHTML =
           '<img alt=""><span><strong></strong><small></small></span>'
-        if (storeArt(match.artworkUrl100))
+        button.firstChild.loading = 'lazy'
+        button.firstChild.onerror = () => {
+          button.firstChild.style.visibility = 'hidden'
+        }
+        if (storeArt(match.artworkUrl100) || remoteArt(match.artworkUrl100))
           button.firstChild.src = match.artworkUrl100
         button.querySelector('strong').textContent = match.collectionName
         button.querySelector('small').textContent = [
           match.artistName,
           match.releaseDate?.slice(0, 4),
           match.trackCount && `${match.trackCount} 首`,
+          match.version,
         ]
           .filter(Boolean)
           .join(' · ')
@@ -253,12 +274,13 @@ export function edit(config, index, apply) {
             $('.edit-body').inert = false
           }
         }
-        row.append(button, badge(match.collectionViewUrl))
+        row.append(button)
+        if (!match.catalog) row.append(badge(match.collectionViewUrl))
         results.append(row)
       }
-    } catch {
+    } catch (error) {
       if (generation === ticket)
-        results.textContent = '暂时无法连接音乐目录，请检查网络后重试。'
+        results.textContent = `${catalog.selectedOptions[0].text} ${['503', '429'].includes(error.message) ? '服务繁忙' : '连接失败'}，可直接切换来源重试。`
     } finally {
       if (generation === ticket) $('#find-album').disabled = false
     }
@@ -281,6 +303,12 @@ export function edit(config, index, apply) {
       const im = new Image()
       im.src = view.cover
       im.alt = '封面'
+      im.onerror = () => {
+        if (im.isConnected) {
+          $('#selected-art').textContent = number(index)
+          message('该版本暂无可用封面，可改选版本或使用自有封面。')
+        }
+      }
       $('#selected-art').append(im)
     } else $('#selected-art').textContent = number(index)
     input('url').readOnly = !!a.storeCover
