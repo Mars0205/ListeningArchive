@@ -1,0 +1,83 @@
+{
+  "title": "Johnny Cool",
+  "artist": "BADLUCK",
+  "date": "2013-08-20",
+  "genre": "Hip-Hop",
+  "tracks": [
+    {
+      "title": "Johnny Cool Intro",
+      "duration": 63.03
+    },
+    {
+      "title": "Only EMCEE Here",
+      "duration": 242.81
+    },
+    {
+      "title": "Ghetto Cries (Featuring Sleep Hollowz)",
+      "duration": 175.86
+    },
+    {
+      "title": "Guns Poverty War Lies",
+      "duration": 174.03
+    },
+    {
+      "title": "BK Boat Ride",
+      "duration": 179.57
+    },
+    {
+      "title": "Air Raid",
+      "duration": 172.04
+    },
+    {
+      "title": "Ridin Hood",
+      "duration": 181.45
+    },
+    {
+      "title": "NY Don't Sleep",
+      "duration": 222.04
+    },
+    {
+      "title": "The Gloat",
+      "duration": 156.08
+    },
+    {
+      "title": "Cool Though",
+      "duration": 184.03
+    },
+    {
+      "title": "Love Cool",
+      "duration": 206.03
+    },
+    {
+      "title": "Pop N Pull",
+      "duration": 136.46
+    },
+    {
+      "title": "Master Don",
+      "duration": 171.34
+    },
+    {
+      "title": "New Class",
+      "duration": 101.04
+    },
+    {
+      "title": "I Don't Relax",
+      "duration": 200.05
+    },
+    {
+      "title": "Free Fall",
+      "duration": 172.28
+    },
+    {
+      "title": "Bitter End",
+      "duration": 127.79
+    }
+  ],
+  "trackCount": 17,
+  "duration": 2866,
+  "cover": "artwork/BSOG0028.jpg",
+  "url": "https://archive.org/details/BSOG0028",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0028",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

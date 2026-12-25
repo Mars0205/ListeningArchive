@@ -1,0 +1,83 @@
+{
+  "title": "Classic Material Vol. 3: UI Radio",
+  "artist": "CM aka Creative",
+  "date": "2009-10-27",
+  "genre": "Hip-Hop",
+  "tracks": [
+    {
+      "title": "Intro: UI Radio",
+      "duration": 37.51
+    },
+    {
+      "title": "Anything is Possible",
+      "duration": 206.5
+    },
+    {
+      "title": "Ghetto Music",
+      "duration": 322.69
+    },
+    {
+      "title": "Don't Blink (Featuring Estogee Streets 'Da Goon')",
+      "duration": 149.79
+    },
+    {
+      "title": "UI Radio 1",
+      "duration": 89.78
+    },
+    {
+      "title": "Cold Nights (Get Your Money Right) (Featuring O.B. of M.O.B. Stars)",
+      "duration": 272.04
+    },
+    {
+      "title": "Word on the Street",
+      "duration": 227.27
+    },
+    {
+      "title": "The Cycle (Featuring Mista Mista)",
+      "duration": 225.25
+    },
+    {
+      "title": "UI Radio 2",
+      "duration": 42.68
+    },
+    {
+      "title": "Steez Hang Low",
+      "duration": 256.47
+    },
+    {
+      "title": "Bonafied (Featuring Cheese of D3Z)",
+      "duration": 216.92
+    },
+    {
+      "title": "Mo' Problemz (Featuring Mista Mista)",
+      "duration": 212.56
+    },
+    {
+      "title": "UI Radio 3",
+      "duration": 83.98
+    },
+    {
+      "title": "Independence (Featuring Omega of NJG's)",
+      "duration": 277.11
+    },
+    {
+      "title": "Come On (Featuring DayMoe)",
+      "duration": 221.31
+    },
+    {
+      "title": "Riot Gear (Featuring RM of Deadly Combo & E. Feung Shui)",
+      "duration": 254.8
+    },
+    {
+      "title": "UI Radio 4",
+      "duration": 90.04
+    }
+  ],
+  "trackCount": 17,
+  "duration": 3187,
+  "cover": "artwork/BSOG0004.jpg",
+  "url": "https://archive.org/details/BSOG0004",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0004",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

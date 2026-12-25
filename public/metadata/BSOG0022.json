@@ -1,0 +1,55 @@
+{
+  "title": "Losing The Tortoise Race",
+  "artist": "Liam Stewart",
+  "date": "2012-12-11",
+  "genre": "Indie Pop",
+  "tracks": [
+    {
+      "title": "German Army Coat",
+      "duration": 251.68
+    },
+    {
+      "title": "Losing the Tortoise Race",
+      "duration": 258.06
+    },
+    {
+      "title": "Moody New Star",
+      "duration": 215.95
+    },
+    {
+      "title": "She Writes Country Music in Her Sleep",
+      "duration": 269.0
+    },
+    {
+      "title": "Some Days Will Play Out of Tune",
+      "duration": 182.49
+    },
+    {
+      "title": "I'm Not Afraid to Lie",
+      "duration": 231.99
+    },
+    {
+      "title": "Ignored",
+      "duration": 184.94
+    },
+    {
+      "title": "Negative Emotion",
+      "duration": 211.74
+    },
+    {
+      "title": "Work at It",
+      "duration": 278.9
+    },
+    {
+      "title": "This Letter",
+      "duration": 202.84
+    }
+  ],
+  "trackCount": 10,
+  "duration": 2288,
+  "cover": "artwork/BSOG0022.jpg",
+  "url": "https://archive.org/details/BSOG0022",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0022",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

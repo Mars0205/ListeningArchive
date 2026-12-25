@@ -1,0 +1,59 @@
+{
+  "title": "Rapper Exchange Program",
+  "artist": "Cassette Tape Bandits",
+  "date": "2015-05-19",
+  "genre": "Hip-Hop",
+  "tracks": [
+    {
+      "title": "Gimme That Tape!",
+      "duration": 5.75
+    },
+    {
+      "title": "The 1 Upper",
+      "duration": 168.8
+    },
+    {
+      "title": "Even Your Girl",
+      "duration": 190.04
+    },
+    {
+      "title": "Director's Cut",
+      "duration": 193.62
+    },
+    {
+      "title": "Spot Rockers",
+      "duration": 157.73
+    },
+    {
+      "title": "Number 1 Good Time Rap Song",
+      "duration": 180.24
+    },
+    {
+      "title": "Stupid Fresh Rhymes (Party Tape '88)",
+      "duration": 150.05
+    },
+    {
+      "title": "You Lost On Price Is Right",
+      "duration": 208.93
+    },
+    {
+      "title": "Kids Say The Darndest Things",
+      "duration": 215.9
+    },
+    {
+      "title": "ET The Extra Testicle",
+      "duration": 170.34
+    },
+    {
+      "title": "Bird Up!",
+      "duration": 135.6
+    }
+  ],
+  "trackCount": 11,
+  "duration": 1777,
+  "cover": "artwork/BSOG0048.jpg",
+  "url": "https://archive.org/details/BSOG0048",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0048",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Fishes",
+  "artist": "Garmisch",
+  "illustration": "Aline Longatte",
+  "date": "2013-06-11",
+  "genre": "Indie Pop",
+  "tracks": [
+    {
+      "title": "Truth Is",
+      "duration": 238.26
+    },
+    {
+      "title": "Sole (Fire & Ice)",
+      "duration": 159.16
+    },
+    {
+      "title": "You Come Get Your Boy Now",
+      "duration": 186.38
+    },
+    {
+      "title": "Truth Is (Interlude)",
+      "duration": 72.39
+    },
+    {
+      "title": "They Seem To Be Intelligent",
+      "duration": 180.04
+    },
+    {
+      "title": "60 Cent (Interlude)",
+      "duration": 38.27
+    },
+    {
+      "title": "And Now We Stand Against The Wall",
+      "duration": 426.03
+    },
+    {
+      "title": "Native Son",
+      "duration": 375.82
+    },
+    {
+      "title": "City Sounds",
+      "duration": 331.83
+    }
+  ],
+  "trackCount": 9,
+  "duration": 2008,
+  "cover": "artwork/BSOG0026.jpg",
+  "url": "https://archive.org/details/BSOG0026",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0026",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

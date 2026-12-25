@@ -1,0 +1,130 @@
+{
+  "year": 2025,
+  "albums": [
+    {
+      "rank": 1,
+      "title": "Fishes",
+      "artist": "Garmisch",
+      "review": "这一年，最常在回家的路上听到它。清冷的人声浮在细碎的电子节拍上，像北欧夏日迟迟不肯落下的太阳。每次听到那段间奏，我都想再绕远一点。",
+      "picks": [
+        "Truth Is",
+        "Sole (Fire & Ice)"
+      ],
+      "localId": "BSOG0026",
+      "theme": {
+        "bg": "#f6f2e9",
+        "ink": "#191916",
+        "number": "#f34823",
+        "accent": "#c13415"
+      }
+    },
+    {
+      "rank": 2,
+      "title": "Knowon",
+      "artist": "Just Plain Ant",
+      "review": "末班车过了桥，窗外的灯变成一条线。《Alive》里的鼓点把我拉回座位。有些唱片需要一段无人打扰的夜路，这张尤其如此。",
+      "picks": [
+        "Alive",
+        "Turquoise"
+      ],
+      "localId": "BSOG0016",
+      "theme": {
+        "bg": "#181a32",
+        "ink": "#fff9ee",
+        "number": "#a8baff",
+        "accent": "#bccbff"
+      }
+    },
+    {
+      "rank": 3,
+      "title": "Rumble, Young Man, Rumble",
+      "artist": "Just Plain Ant",
+      "review": "一场挤在小房间里的接力。每个人都在用不同的速度说话，鼓却始终留在原地，稳稳接住了他们。",
+      "picks": [
+        "Take One (Featuring Joey Ripps)"
+      ],
+      "localId": "BSOG0007",
+      "theme": {
+        "bg": "#d7e7d9",
+        "ink": "#102f28",
+        "number": "#217260",
+        "accent": "#195e50"
+      }
+    },
+    {
+      "rank": 4,
+      "title": "Rapper Exchange Program",
+      "artist": "Cassette Tape Bandits",
+      "review": "从开场那一声讨磁带的喊话起，我就忍不住想翻出旧随身听。最妙的是他们互相抢拍时那点不肯相让的孩子气。",
+      "picks": [
+        "The 1 Upper",
+        "Director's Cut"
+      ],
+      "localId": "BSOG0048"
+    },
+    {
+      "rank": 5,
+      "title": "Losing The Tortoise Race",
+      "artist": "Liam Stewart",
+      "review": "洗衣机转到最后一圈时，旋律已经悄悄住进脑海。Liam 写平常的日子，写那些睡一觉就忘了的小事，我却在几个月后还记得。",
+      "picks": [
+        "German Army Coat",
+        "Moody New Star"
+      ],
+      "localId": "BSOG0022"
+    },
+    {
+      "rank": 6,
+      "title": "Classic Material Vol. 3: UI Radio",
+      "artist": "CM aka Creative",
+      "review": "像误打误撞调到一个只在深夜开播的电台。插播和正曲之间那几秒的落差，反而成了我舍不得跳过的部分。",
+      "picks": [
+        "Anything is Possible",
+        "Ghetto Music"
+      ],
+      "localId": "BSOG0004"
+    },
+    {
+      "rank": 7,
+      "title": "AfterThought",
+      "artist": "Tab",
+      "review": "第一次是被开场的颜色吸引，后来再听，才发现每一段客席都像从另一扇窗里投进来的光。",
+      "picks": [
+        "Bohemian Green"
+      ],
+      "localId": "BSOG0017"
+    },
+    {
+      "rank": 8,
+      "title": "Johnny Cool",
+      "artist": "BADLUCK",
+      "review": "布鲁克林的街角被收进耳机里。声音很近，近到能听出换气的力道。最喜欢他把一个音节拖到小节末尾的样子。",
+      "picks": [
+        "Only EMCEE Here",
+        "BK Boat Ride"
+      ],
+      "localId": "BSOG0028"
+    },
+    {
+      "rank": 9,
+      "title": "Boom To Bloom",
+      "artist": "ETHX",
+      "review": "这张唱片总是让我想起盛夏的午后，房间里热得待不住，街上有人把车窗摇下来，路过时正好听见副歌。",
+      "picks": [
+        "Sonic Boom"
+      ],
+      "localId": "BSOG0005"
+    },
+    {
+      "rank": 10,
+      "title": "All Becomes Dust",
+      "artist": "Just Plain Ant",
+      "review": "用一首叫做《Fade Out》的曲子开场，再合适不过了。二十二段很短的念头，像搬家时从抽屉深处翻出的一叠旧照片。",
+      "picks": [
+        "Fade Out",
+        "A Fine Mess"
+      ],
+      "localId": "BSOG0023"
+    }
+  ]
+}

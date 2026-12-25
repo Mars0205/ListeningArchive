@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Listening Archive — My Year in Albums</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" />
+          <g fill="none" stroke="var(--bg)">
+            <circle cx="20" cy="20" r="15" />
+            <circle cx="20" cy="20" r="12" />
+            <circle cx="20" cy="20" r="9" />
+            <circle cx="20" cy="20" r="3" stroke-width="4" />
+          </g></svg
+        >LISTENING ARCHIVE
+      </div>
+      <nav>
+        <span class="year"></span
+        ><button id="index">
+          <svg viewBox="0 0 16 16">
+            <path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z" /></svg
+          >Index</button
+        ><button id="share">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+          >
+            <path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2" /></svg
+          >Share
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="stage">
+        <div class="art">
+          <div class="rank" aria-hidden="true"></div>
+          <div class="sleeve"></div>
+        </div>
+        <article aria-live="polite"></article>
+      </section>
+      <footer>
+        <div class="hint">
+          <svg
+            viewBox="0 0 20 26"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <rect x="2" y="2" width="16" height="22" rx="8" />
+            <path d="M10 7v5" /></svg
+          >Scroll or drag
+        </div>
+        <div class="dial">
+          <button class="prev" aria-label="上一张">←</button>
+          <div class="arc"></div>
+          <button class="next" aria-label="下一张">→</button>
+        </div>
+        <div class="progress"><b></b><span></span>10</div>
+      </footer>
+    </main>
+    <dialog id="overview">
+      <div class="bar">
+        <strong></strong><button autofocus aria-label="关闭">×</button>
+      </div>
+      <div class="grid"></div>
+      <div id="credits"></div>
+    </dialog>
+  </body>
+</html>

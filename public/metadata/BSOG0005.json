@@ -1,0 +1,59 @@
+{
+  "title": "Boom To Bloom",
+  "artist": "ETHX",
+  "date": "2009-01-26",
+  "genre": "Hip-Hop / R&B",
+  "tracks": [
+    {
+      "title": "8 Days (Featuring Erin Nicole)",
+      "duration": 200.86
+    },
+    {
+      "title": "Wondering Why (Featuring Nate Mezmer and Janice Bailon)",
+      "duration": 209.32
+    },
+    {
+      "title": "The Opening (Featuring Sedrick the MC)",
+      "duration": 124.0
+    },
+    {
+      "title": "Sonic Boom",
+      "duration": 103.34
+    },
+    {
+      "title": "Rhymes For A Reason (Featuring Zumbi, Nate Mezmer and Alyra Rose)",
+      "duration": 255.74
+    },
+    {
+      "title": "Rock (Featuring Distant Relatives)",
+      "duration": 218.59
+    },
+    {
+      "title": "Boomtown (Featuring Wordsmith)",
+      "duration": 234.58
+    },
+    {
+      "title": "Dirty Dozen (One For The Money) (Featuring Nate Mezmer)",
+      "duration": 242.44
+    },
+    {
+      "title": "Evaporation Of A Soul",
+      "duration": 126.43
+    },
+    {
+      "title": "Get Involved (Featuring Nate Mezmer, Boots Riley and Erin Nicole)",
+      "duration": 195.06
+    },
+    {
+      "title": "We Gon' Ride (Featuring Nate Mezmer and Myron Glasper)",
+      "duration": 218.02
+    }
+  ],
+  "trackCount": 11,
+  "duration": 2128,
+  "cover": "artwork/BSOG0005.jpg",
+  "url": "https://archive.org/details/BSOG0005",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0005",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

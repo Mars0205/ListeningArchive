@@ -1,0 +1,103 @@
+{
+  "title": "All Becomes Dust",
+  "artist": "Just Plain Ant",
+  "date": "2013-01-15",
+  "genre": null,
+  "tracks": [
+    {
+      "title": "Fade Out",
+      "duration": 120.01
+    },
+    {
+      "title": "A Fine Mess",
+      "duration": 115.75
+    },
+    {
+      "title": "Squirrel Food",
+      "duration": 137.82
+    },
+    {
+      "title": "Dance Of The Dead",
+      "duration": 145.27
+    },
+    {
+      "title": "Take Me Away",
+      "duration": 122.88
+    },
+    {
+      "title": "Acid Trip (Remix) (with The Honorable Sleaze)",
+      "duration": 132.41
+    },
+    {
+      "title": "Comfortindistance",
+      "duration": 188.81
+    },
+    {
+      "title": "Lapse of Memory",
+      "duration": 130.93
+    },
+    {
+      "title": "We Became Stars",
+      "duration": 154.49
+    },
+    {
+      "title": "Selfishness Surfacing",
+      "duration": 132.02
+    },
+    {
+      "title": "Ghosts",
+      "duration": 129.25
+    },
+    {
+      "title": "Stranger Things Have Happened (Pt. I)",
+      "duration": 102.87
+    },
+    {
+      "title": "All Becomes Dust",
+      "duration": 143.65
+    },
+    {
+      "title": "Love(d)",
+      "duration": 218.75
+    },
+    {
+      "title": "citsatnahP",
+      "duration": 110.65
+    },
+    {
+      "title": "Ant! Stop Daydreaming!",
+      "duration": 237.32
+    },
+    {
+      "title": "This Is About You",
+      "duration": 192.0
+    },
+    {
+      "title": "Are We Going Anywhere?",
+      "duration": 80.01
+    },
+    {
+      "title": "Hands",
+      "duration": 123.25
+    },
+    {
+      "title": "If There's A Heaven",
+      "duration": 182.86
+    },
+    {
+      "title": "Ant In Flight",
+      "duration": 156.06
+    },
+    {
+      "title": "Hypnogogia",
+      "duration": 61.44
+    }
+  ],
+  "trackCount": 22,
+  "duration": 3119,
+  "cover": "artwork/BSOG0023.jpg",
+  "url": "https://archive.org/details/BSOG0023",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0023",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

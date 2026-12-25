@@ -1,0 +1,63 @@
+{
+  "title": "Knowon",
+  "artist": "Just Plain Ant",
+  "date": "2012-03-13",
+  "genre": "Downtempo",
+  "tracks": [
+    {
+      "title": "Alive",
+      "duration": 278.72
+    },
+    {
+      "title": "Lewd",
+      "duration": 36.17
+    },
+    {
+      "title": "Distractions",
+      "duration": 224.83
+    },
+    {
+      "title": "Turquoise",
+      "duration": 250.51
+    },
+    {
+      "title": "The Fuckiteer",
+      "duration": 217.52
+    },
+    {
+      "title": "Knowon",
+      "duration": 279.61
+    },
+    {
+      "title": "Hide",
+      "duration": 292.75
+    },
+    {
+      "title": "South",
+      "duration": 331.2
+    },
+    {
+      "title": "Promise",
+      "duration": 187.84
+    },
+    {
+      "title": "Hesitation",
+      "duration": 329.22
+    },
+    {
+      "title": "Spring",
+      "duration": 60.81
+    },
+    {
+      "title": "Becoming",
+      "duration": 268.38
+    }
+  ],
+  "trackCount": 12,
+  "duration": 2758,
+  "cover": "artwork/BSOG0016.jpg",
+  "url": "https://archive.org/details/BSOG0016",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0016",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

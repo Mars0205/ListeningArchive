@@ -1,0 +1,63 @@
+{
+  "title": "AfterThought",
+  "artist": "Tab",
+  "date": "2012-04-17",
+  "genre": "Hip-Hop",
+  "tracks": [
+    {
+      "title": "Bohemian Green",
+      "duration": 136.48
+    },
+    {
+      "title": "American Dream (Featuring TD)",
+      "duration": 152.45
+    },
+    {
+      "title": "The Bullpen (Featuring Sol Zalez)",
+      "duration": 128.13
+    },
+    {
+      "title": "Behind The Music (Featuring Renagade)",
+      "duration": 115.59
+    },
+    {
+      "title": "Calm Before The Storm (Featuring Elle Rose)",
+      "duration": 166.47
+    },
+    {
+      "title": "Skeeve Wonders (Featuring Axl J. Foley)",
+      "duration": 204.74
+    },
+    {
+      "title": "Death By Hangover",
+      "duration": 178.02
+    },
+    {
+      "title": "Small Puddle (Featuring Chris Reg & Karnage)",
+      "duration": 161.38
+    },
+    {
+      "title": "Dripping Sofa",
+      "duration": 138.44
+    },
+    {
+      "title": "Animal (Featuring Kay M)",
+      "duration": 203.25
+    },
+    {
+      "title": "Low Tide",
+      "duration": 179.95
+    },
+    {
+      "title": "NeuroPolitics (Featuring A.U.R.C & R4G3)",
+      "duration": 240.79
+    }
+  ],
+  "trackCount": 12,
+  "duration": 2006,
+  "cover": "artwork/BSOG0017.jpg",
+  "url": "https://archive.org/details/BSOG0017",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0017",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

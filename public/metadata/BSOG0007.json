@@ -1,0 +1,63 @@
+{
+  "title": "Rumble, Young Man, Rumble",
+  "artist": "Just Plain Ant",
+  "date": "2010-07-27",
+  "genre": "Hip-Hop",
+  "tracks": [
+    {
+      "title": "Take One (Featuring Joey Ripps)",
+      "duration": 179.46
+    },
+    {
+      "title": "This Is Madness (Just Plain Black) (Featuring Black Liquid)",
+      "duration": 229.72
+    },
+    {
+      "title": "I'm Not Lyin' (Featuring Octavion Xcellence)",
+      "duration": 155.19
+    },
+    {
+      "title": "No Title For It (Featuring Ohbliv and Gordy Michael)",
+      "duration": 245.34
+    },
+    {
+      "title": "I Listen 2 Classical (Featuring Sleaze)",
+      "duration": 130.72
+    },
+    {
+      "title": "Request (Featuring Barcodez and SamSun of Photosynthesizers)",
+      "duration": 224.86
+    },
+    {
+      "title": "Primetime Bandit (Remix) (Featuring Draztiq)",
+      "duration": 249.63
+    },
+    {
+      "title": "Way Back When (Featuring Chuck D)",
+      "duration": 104.62
+    },
+    {
+      "title": "Some People Never Learn (Featuring NOTE)",
+      "duration": 172.72
+    },
+    {
+      "title": "These Times (Featuring Sleaze and Joey Ripps)",
+      "duration": 223.4
+    },
+    {
+      "title": "Out Of Here (Featuring Mic Jordan)",
+      "duration": 157.23
+    },
+    {
+      "title": "Scream Out (Featuring Braintrust)",
+      "duration": 280.06
+    }
+  ],
+  "trackCount": 12,
+  "duration": 2353,
+  "cover": "artwork/BSOG0007.jpg",
+  "url": "https://archive.org/details/BSOG0007",
+  "source": "blocSonic / Internet Archive",
+  "sourceId": "BSOG0007",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+}

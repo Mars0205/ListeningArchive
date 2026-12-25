@@ -1,0 +1,28 @@
+{
+  "name": "listening-archive",
+  "version": "1.0.0",
+  "description": "A static annual record gallery and print-ready poster studio",
+  "scripts": {
+    "test": "node --test scripts/*test.mjs",
+    "dev": "npm run fetch:albums && vite --base ./",
+    "build": "npm run fetch:albums && vite build --base ./",
+    "preview": "vite preview",
+    "fetch:albums": "node scripts/prepare.mjs",
+    "test:browser": "npm run build && node scripts/browser.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "devDependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource/anton": "^6.0.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}
