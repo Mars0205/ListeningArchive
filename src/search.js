@@ -104,6 +104,39 @@ export function storeArt(url) {
     ? url
     : undefined
 }
+// One CDN edge may be unavailable even when the rest of the site is online.
+// Keep the exact artwork path; fall back to the catalog thumbnail last.
+export async function loadArtwork(image, src) {
+  const candidates = [src]
+  if (storeArt(src)) {
+    const alternate = src.replace(
+      /^https:\/\/is\d+(-ssl)?\./,
+      src.startsWith('https://is2-ssl.')
+        ? 'https://is1-ssl.'
+        : 'https://is2-ssl.',
+    )
+    candidates.push(alternate, src.replace('/600x600bb.', '/100x100bb.'))
+  }
+  for (const url of new Set(candidates)) {
+    let timer
+    try {
+      image.src = url
+      await Promise.race([
+        image.decode(),
+        new Promise((_, reject) => {
+          timer = setTimeout(reject, candidates.length > 1 ? 5000 : 10000)
+        }),
+      ])
+      return image
+    } catch {
+      // Don't overwrite a newer selection on a reused image element.
+      if (image.getAttribute('src') !== url) return null
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+  return null
+}
 export function badge(url) {
   const link = document.createElement('a')
   link.href = url

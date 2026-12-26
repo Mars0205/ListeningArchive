@@ -8,7 +8,8 @@
     "build": "npm run fetch:albums && vite build --base ./",
     "preview": "vite preview",
     "fetch:albums": "node scripts/prepare.mjs",
-    "test:browser": "npm run build && node scripts/browser.mjs"
+    "test:browser": "npm run build && node scripts/browser.mjs",
+    "test:direct": "npm run build && node scripts/direct.mjs"
   },
   "keywords": [],
   "author": "",

@@ -239,7 +239,7 @@ try {
   await page.keyboard.press('Escape')
   await page.evaluate(() => localStorage.clear())
   await page.setViewportSize({ width: 360, height: 560 })
-  await page.route('**/assets/*.js', async (route) => {
+  await page.route('**/assets/archive.js*', async (route) => {
     const response = await route.fetch()
     const fixture = (await response.text())
       .replaceAll(

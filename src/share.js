@@ -1,5 +1,5 @@
 import './share.css'
-import { storeArt } from './search.js'
+import { storeArt, loadArtwork } from './search.js'
 import { remoteArt } from './catalogs.js'
 
 const family = '"Inter Tight Variable", "Microsoft YaHei", sans-serif'
@@ -24,12 +24,7 @@ async function loadCover(src, allowed = false) {
       return null
     const img = new Image()
     img.crossOrigin = 'anonymous'
-    img.src = url.href
-    await Promise.race([
-      img.decode(),
-      new Promise((_, reject) => setTimeout(reject, 10000)),
-    ])
-    return img
+    return await loadArtwork(img, url.href)
   } catch {
     return null
   }

@@ -1,4 +1,4 @@
-import { badge } from './search.js'
+import { badge, loadArtwork } from './search.js'
 import '@fontsource-variable/inter-tight'
 import '@fontsource/anton/latin-400.css'
 import './style.css'
@@ -27,8 +27,9 @@ function cover(a) {
     return tile
   }
   if (!a.cover) return fallback()
-  im.onerror = () => im.replaceWith(fallback())
-  im.src = a.cover
+  loadArtwork(im, a.cover).then((loaded) => {
+    if (!loaded) im.replaceWith(fallback())
+  })
   return im
 }
 function link(text, url) {
@@ -94,21 +95,22 @@ function renderIndex() {
     )
 }
 renderIndex()
-$('#edit').onclick = () =>
-  edit(config, current, (updated, selected) => {
-    config = updated
-    year = updated.year
-    albums = config.albums.map(resolve)
-    renderIndex()
-    document.querySelectorAll('.thumb').forEach((button, i) => {
-      const item = cover(albums[i])
-      button.replaceChildren(item)
-      button.setAttribute('aria-label', item.alt)
+if ($('#edit'))
+  $('#edit').onclick = () =>
+    edit(config, current, (updated, selected) => {
+      config = updated
+      year = updated.year
+      albums = config.albums.map(resolve)
+      renderIndex()
+      document.querySelectorAll('.thumb').forEach((button, i) => {
+        const item = cover(albums[i])
+        button.replaceChildren(item)
+        button.setAttribute('aria-label', item.alt)
+      })
+      if (selected === current) show(current, 1)
+      else focusAlbum(selected)
+      window.scrollTo(0, 0)
     })
-    if (selected === current) show(current, 1)
-    else focusAlbum(selected)
-    window.scrollTo(0, 0)
-  })
 // Measure the actual figures: rank 10 must fit as well as 01 on narrow screens.
 function fitRank() {
   const box = $('.rank'),
